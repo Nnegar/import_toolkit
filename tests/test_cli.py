@@ -39,3 +39,14 @@ def test_no_argument():
     with pytest.raises(SystemExit) as e:
         main([])
     assert e.value.code == 2
+    
+def test_conflict_only_returns_1(tmp_path):
+    conflicted_path = tmp_path / "conflicted_users.csv"
+    conflicted_path.write_text(
+        "email,first_name,last_name,role\n"
+        "giulia.verdi@example.com,Giulia,Verdi,viewer\n"
+        "  anna.rossi@example.com  ,Anna,Rossi,admin\n"
+        "  anna.rossi@example.com  , Annas,Rossi,admin\n"
+    )
+    code = main([str(conflicted_path), "--out", str(tmp_path/"output.csv")])
+    assert code == 1
