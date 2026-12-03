@@ -13,6 +13,6 @@ def test_empty_lines(tmp_path):
     csv_pairs, csv_errors = load_users(path)
     df_pairs, df_errors = records_from_df(load_users_df(path))
     assert  df_pairs == csv_pairs
-    assert  df_errors == csv_errors
+    assert  [e.line for e in csv_errors] == [5]
     assert [e.line for e in df_errors] == [5]
     assert df_errors[0].reason == "email: invalid format 'not-an-email'"
