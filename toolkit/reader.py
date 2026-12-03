@@ -32,11 +32,12 @@ def load_users(path) -> tuple[list[tuple[int, UserRecord]],list[RowError]]:
     with open(path, newline="",encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         #DictReader consumes the header, so the first data row is file line 2.
-        for row_num, row in enumerate(reader, start = 2):
+        for row in reader:
+            line = reader.line_num
             try:
-                pairs.append((row_num, parse_row(row)))
+                pairs.append((line, parse_row(row)))
             except ValueError as error:
-                errors.append(RowError(line=row_num,reason=str(error)))
+                errors.append(RowError(line=line,reason=str(error)))
                 
     return pairs, errors
     
