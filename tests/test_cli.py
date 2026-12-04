@@ -1,6 +1,8 @@
 from toolkit.__main__ import main
 import csv
 import pytest
+import subprocess
+import sys
 
 def test_rejectet_rows_return_1(sample_users_with_errors, tmp_path):
     code = main([str(sample_users_with_errors),
@@ -50,3 +52,11 @@ def test_conflict_only_returns_1(tmp_path):
     )
     code = main([str(conflicted_path), "--out", str(tmp_path/"output.csv")])
     assert code == 1
+    
+    
+def test_real_program_returns_1(sample_users_with_errors, tmp_path):
+    result = subprocess.run(
+        [sys.executable, '-m','toolkit',str(sample_users_with_errors), '--out', str(tmp_path / "errors.csv")]
+        
+    )
+    assert result.returncode == 1
