@@ -37,3 +37,6 @@ line 7("giulia.bianco@example.com,Giulia,Bianco,viewer\n"): valid
 Line 9("giulia.verdi@example.com,Giulia,Verdi,Admin\n"): invalid>conflict with line 2. 
 line 10("giulia.verdi@example.com,Giuly,Verdi,analyst\n"):invalid>conflict with line 2
 
+mapping rules:
+missing email or role column: stop and report
+missing first_name or last_name column: continue, with a warning
