@@ -40,3 +40,9 @@ line 10("giulia.verdi@example.com,Giuly,Verdi,analyst\n"):invalid>conflict with 
 mapping rules:
 missing email or role column: stop and report
 missing first_name or last_name column: continue, with a warning
+
+role group rules:
+One group per user.
+The same email with the same group twice is an exact duplicate: keep one copy, no report.
+The same email with different groups is a conflict: report it, and the user gets no group. A person then fixes it by hand. Don't guess.
+"Priority rule possible later if a priority list is added to the config."
