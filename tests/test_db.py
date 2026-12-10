@@ -16,6 +16,16 @@ RECORDS = [
     UserRecord(email="luca@x.com", first_name="Luca", last_name="Verdi", role=Role("viewer")),
 ]
 
+def test_data_saves(tmp_path):
+    db_path = tmp_path / "users.db"
+    conn = sqlite3.connect(db_path)
+    create_schema(conn)
+    insert_records(conn, RECORDS)
+    conn.close()
+    conn = sqlite3.connect(db_path)
+    assert conn.execute("SELECT email FROM users ORDER BY email").fetchall() == [("anna@x.com",),("luca@x.com",),("marco@x.com",)]
+    conn.close()
+
 def test_insert_users_stores_exact_rows(conn):
     row_num = insert_records(conn,RECORDS)
     assert row_num == 3

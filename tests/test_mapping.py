@@ -27,6 +27,7 @@ def test_mapping_rename_and_reports():
     assert mapping_report.unmapped == ["Telefono"]
     assert mapping_report.missing_required == []
     assert mapping_report.missing_optional == ["last_name"]
+    assert mapping_report.duplicate_targets == []
     
     
 def test_missing_role_column():

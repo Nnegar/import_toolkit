@@ -10,6 +10,7 @@ class MergeReport:
     
     
 def merge_groups(users_df, groups_df)->tuple[pd.DataFrame, MergeReport]:
+    groups_df['email'] = groups_df['email'].str.strip().str.lower()
     groups_df = groups_df.drop_duplicates()
     mask = groups_df["email"].duplicated(keep=False)
     conflicting_group_emails = sorted(set(groups_df["email"][mask]))
