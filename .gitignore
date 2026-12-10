@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 run_scripts.py
 run_traceback.py
+CLAUDE.md 
+errors.csv
